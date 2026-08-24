@@ -70,10 +70,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Theme
   const themeToggle = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'dark') {
+  if (savedTheme !== 'light') {
     document.body.classList.add('dark');
     themeToggle.textContent = '🌙';
   } else {
+    document.body.classList.remove('dark');
     themeToggle.textContent = '☀️';
   }
   themeToggle.addEventListener('click', () => {

@@ -1,0 +1,8 @@
+# Publish only the static application files required at runtime.
+*
+.*
+!index.html
+!robots.txt
+!sitemap.xml
+!src/
+!src/**

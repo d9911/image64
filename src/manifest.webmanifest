@@ -1,6 +1,8 @@
 {
   "name": "Image64",
   "short_name": "Image64",
+  "id": "/",
+  "lang": "ru",
   "description": "Преобразуйте изображения в Base64 и Data URL локально в браузере.",
   "start_url": "/",
   "scope": "/",
@@ -11,12 +13,14 @@
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

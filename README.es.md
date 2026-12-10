@@ -1,12 +1,19 @@
-[English](README.md) | Español | [Русский](README.ru.md)
-
 # Image64
+
+<img src="src/favicon.svg" alt="Image64 icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+![Files FileReader API](https://img.shields.io/badge/Files-FileReader%20API-555555)
+[![Check](https://github.com/d9911/image64/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/image64/actions/workflows/check.yml)
 
 Una utilidad de navegador para convertir archivos de imagen en URL de datos Base64 y mostrar imágenes decodificadas desde una entrada Base64.
 
-## Dirección web
+**En línea:** [image64.d9911.org](https://image64.d9911.org/)
 
-[image64.d9911.org](https://image64.d9911.org/)
+![Interfaz de Image64](docs/screenshot.png)
 
 ## Funciones
 
@@ -14,12 +21,6 @@ Una utilidad de navegador para convertir archivos de imagen en URL de datos Base
 - Decodifica una URL de datos de imagen o una entrada Base64 en una vista previa de imagen.
 - Informa en la interfaz sobre entradas ausentes o no válidas.
 - Ofrece temas claro y oscuro y traducciones de interfaz en inglés, español y ruso.
-
-## Uso
-
-1. Selecciona una imagen y elige **Imagen → Base64** para obtener una URL de datos.
-2. Pega una cadena Base64 o una URL de datos de imagen en el segundo campo.
-3. Elige **Base64 → Imagen** para mostrar la imagen decodificada.
 
 ## Ejecución local
 
@@ -46,10 +47,12 @@ src/manifest.webmanifest manifiesto de aplicación web
 
 HTML, CSS, JavaScript, FileReader API y Web Storage API.
 
-## Licencia
-
-Los términos de distribución se indican en [LICENSE](LICENSE).
-
 ## Autor
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+
+## Licencia
+
+Lee los términos completos en [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

@@ -12,6 +12,8 @@
 .DS_Store
 **/.DS_Store
 Icon?
+# Icon? also matches an "icons" folder on case-insensitive file systems; keep it tracked
+!icons/
 ._*
 .vscode/
 .idea/

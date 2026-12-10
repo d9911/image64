@@ -98,7 +98,7 @@ function updateLanguageMenu(lang) {
   const name = selectedOption.querySelector('span:nth-child(2)')?.textContent?.trim() ?? lang;
   menuButton.querySelector('.language-menu__flag').textContent = selectedOption.dataset.flag ?? '';
   menuButton.querySelector('.language-menu__label').textContent = name;
-  menuButton.setAttribute('aria-label', `${translations[lang].languageAria}: ${name}`);
+  menuButton.querySelector('.language-menu__sr')?.replaceChildren(`${translations[lang].languageAria}: `);
   document.querySelectorAll('.language-menu__option').forEach(option => {
     option.setAttribute('aria-checked', String(option === selectedOption));
   });
@@ -170,7 +170,7 @@ function updateThemeControl(isDark, lang) {
   themeIcon.textContent = isDark ? '☀️' : '🌙';
   themeLabel.textContent = translations[lang][targetTheme];
   themeToggle.setAttribute('aria-label', translations[lang][isDark ? 'switchToLight' : 'switchToDark']);
-  document.getElementById('language-menu-button').setAttribute('aria-label', `${translations[lang].languageAria}: ${document.querySelector('.language-menu__label').textContent}`);
+  document.getElementById('language-menu-button').querySelector('.language-menu__sr')?.replaceChildren(`${translations[lang].languageAria}: `);
 }
 
 document.addEventListener('DOMContentLoaded', () => {

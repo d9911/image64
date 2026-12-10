@@ -1,12 +1,19 @@
-[English](README.md) | [Español](README.es.md) | Русский
-
 # Image64
+
+<img src="src/favicon.svg" alt="Image64 icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
+![Files FileReader API](https://img.shields.io/badge/Files-FileReader%20API-555555)
+[![Check](https://github.com/d9911/image64/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/image64/actions/workflows/check.yml)
 
 Браузерный инструмент для преобразования файлов изображений в Base64 Data URL и отображения изображений, декодированных из Base64-ввода.
 
-## Веб-адрес
+**Онлайн:** [image64.d9911.org](https://image64.d9911.org/)
 
-[image64.d9911.org](https://image64.d9911.org/)
+![Интерфейс Image64](docs/screenshot.png)
 
 ## Возможности
 
@@ -14,12 +21,6 @@
 - Декодирует URL данных изображения или Base64-ввод в предпросмотр изображения.
 - Сообщает в интерфейсе об отсутствующих или некорректных данных.
 - Поддерживает светлую и тёмную темы, а также английский, испанский и русский интерфейс.
-
-## Использование
-
-1. Выберите изображение и нажмите **Изображение → Base64**, чтобы получить URL данных.
-2. Вставьте строку Base64 или URL данных изображения во второе поле.
-3. Нажмите **Base64 → Изображение**, чтобы показать декодированное изображение.
 
 ## Локальный запуск
 
@@ -46,10 +47,12 @@ src/manifest.webmanifest манифест веб-приложения
 
 HTML, CSS, JavaScript, FileReader API и Web Storage API.
 
-## Лицензия
-
-Условия распространения приведены в [LICENSE](LICENSE).
-
 ## Автор
 
 Denis Gutsuliak ([d9911.org](https://d9911.org/)).
+
+## Лицензия
+
+Полные условия — в файле [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

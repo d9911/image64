@@ -1,31 +1,24 @@
-import { setupConverter } from '../features/converter/index.js';
-import { setupLanguageMenu, translations, updateText } from '../features/language/index.js';
-import { setupTheme, updateThemeControl } from '../features/theme/index.js';
+import { createConverter } from '../features/converter/converter.js';
+import { createDesignPrompt } from '../features/design-prompt/design-prompt.js';
+import { createLanguage } from '../features/language/language.js';
+import { createLight } from '../features/light/light.js';
+import { createTheme } from '../features/theme/theme.js';
 import { showCurrentYear } from '../shared/current-year.js';
 
 // Features do not import each other; this file is the only place where they meet.
-const languageSwitcher = document.getElementById('language-switcher');
-const getText = () => translations[languageSwitcher.value];
-
-function showLanguage(lang) {
-  updateText(lang);
-  updateThemeControl(document.body.classList.contains('dark'), translations[lang]);
-}
-
-setupTheme(getText);
-
-const storedLanguage = localStorage.getItem('language');
-const savedLanguage = translations[storedLanguage] ? storedLanguage : 'en';
-languageSwitcher.value = savedLanguage;
-document.documentElement.lang = savedLanguage;
-showLanguage(savedLanguage);
-languageSwitcher.addEventListener('change', (e) => {
-  const lang = e.target.value;
-  document.documentElement.lang = lang;
-  localStorage.setItem('language', lang);
-  showLanguage(lang);
+const light = createLight(document.querySelector('.light'));
+const language = createLanguage({
+  onChange: () => {
+    theme.render();
+    converter.render();
+  },
 });
-setupLanguageMenu(languageSwitcher);
+const { t, getLanguage } = language;
+const theme = createTheme({ t, onChange: light.render });
+language.apply();
+theme.render();
+const converter = createConverter({ t, getLanguage, onImage: light.recolor });
 
-setupConverter(getText);
+createDesignPrompt({ t });
 showCurrentYear();
+light.render();

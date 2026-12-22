@@ -1,45 +1,48 @@
-import { translations } from './translations.js';
+import en from './locales/en.js';
+import es from './locales/es.js';
+import ru from './locales/ru.js';
 
-export { translations };
+const translations = { en, ru, es };
 
-export function updateText(lang) {
-  document.querySelectorAll('[data-i18n]').forEach((elem) => {
-    const key = elem.getAttribute('data-i18n');
-    if (key === 'uploadImageLabel') {
-      // Обновляем только .upload-label-text внутри label
-      const labelText = elem.querySelector('.upload-label-text');
-      if (labelText && translations[lang][key]) {
-        labelText.textContent = translations[lang][key];
-      }
-    } else if (translations[lang][key]) {
-      elem.textContent = translations[lang][key];
-    }
+/** Interface language: the saved one or English. */
+export function createLanguage({ onChange }) {
+  const saved = localStorage.getItem('language');
+  let language = Object.hasOwn(translations, saved) ? saved : 'en';
+  const t = (key) => translations[language][key];
+
+  function apply() {
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      element.textContent = t(element.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+      element.placeholder = t(element.dataset.i18nPlaceholder);
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach((element) => {
+      element.setAttribute('aria-label', t(element.dataset.i18nLabel));
+    });
+    renderMenu(language);
+  }
+
+  setupMenu((selected) => {
+    language = selected;
+    localStorage.setItem('language', language);
+    apply();
+    onChange();
   });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach((elem) => {
-    const key = elem.getAttribute('data-i18n-placeholder');
-    if (translations[lang][key]) {
-      elem.placeholder = translations[lang][key];
-    }
-  });
 
-  updateLanguageMenu(lang);
+  return { apply, t, getLanguage: () => language };
 }
 
-export function updateLanguageMenu(lang) {
-  const menuButton = document.getElementById('language-menu-button');
-  const selectedOption = document.querySelector(`.language-menu__option[data-language="${lang}"]`);
-  if (!menuButton || !selectedOption) return;
-
-  const name = selectedOption.querySelector('span:nth-child(2)')?.textContent?.trim() ?? lang;
-  menuButton.querySelector('.language-menu__flag').textContent = selectedOption.dataset.flag ?? '';
-  menuButton.querySelector('.language-menu__label').textContent = name;
-  menuButton.querySelector('.language-menu__sr')?.replaceChildren(`${translations[lang].languageAria}: `);
-  document.querySelectorAll('.language-menu__option').forEach(option => {
-    option.setAttribute('aria-checked', String(option === selectedOption));
+function renderMenu(language) {
+  document.querySelectorAll('.language-menu__option').forEach((option) => {
+    const isSelected = option.dataset.language === language;
+    option.setAttribute('aria-checked', String(isSelected));
+    if (isSelected) document.querySelector('.language-menu__label').textContent = option.querySelector('.language-menu__name').textContent;
   });
 }
 
-export function setupLanguageMenu(languageSwitcher) {
+function setupMenu(onSelect) {
   const controls = document.querySelector('.language-menu');
   const menuButton = document.getElementById('language-menu-button');
   const menuPanel = document.getElementById('language-menu-list');
@@ -58,7 +61,8 @@ export function setupLanguageMenu(languageSwitcher) {
   };
 
   menuButton.addEventListener('click', () => {
-    menuButton.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
+    if (menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
+    else openMenu();
   });
   menuButton.addEventListener('keydown', event => {
     if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) {
@@ -69,8 +73,7 @@ export function setupLanguageMenu(languageSwitcher) {
   });
   menuOptions.forEach(option => {
     option.addEventListener('click', () => {
-      languageSwitcher.value = option.dataset.language;
-      languageSwitcher.dispatchEvent(new Event('change', { bubbles: true }));
+      onSelect(option.dataset.language);
       closeMenu(true);
     });
   });

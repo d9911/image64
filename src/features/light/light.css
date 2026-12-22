@@ -1,0 +1,25 @@
+/* Rays of light behind the page. The gradient is the fallback without WebGL. */
+.light {
+  --light-strength: 1.25;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+:root[data-theme='light'] .light {
+  --light-strength: 0.85;
+  mix-blend-mode: multiply;
+}
+
+:root:not(.has-light) .light {
+  background: radial-gradient(60% 60% at 70% 20%, rgb(80 130 255 / 0.25), rgb(255 160 60 / 0.12) 55%, transparent);
+}
+
+@media (forced-colors: active), (prefers-contrast: more), print {
+  .light {
+    display: none;
+  }
+}

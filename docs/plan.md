@@ -4,7 +4,7 @@ This document tracks known issues, planned improvements, and future development 
 
 ## TASK-001 — Automatic Image-to-Base64 Conversion
 
-**Status:** Pending  
+**Status:** Done  
 **Priority:** High  
 **Category:** UX / Functionality  
 **Component:** Image-to-Base64 Converter
@@ -34,24 +34,24 @@ The conversion process should require no additional manual interaction.
 
 ### Implementation Checklist
 
-- [ ] Trigger conversion automatically through the file input `change` event.
-- [ ] Remove the redundant "Image → Base64" button.
-- [ ] Add a loading or processing state.
-- [ ] Display the generated Base64 output automatically.
-- [ ] Automatically regenerate the output when another image is selected.
-- [ ] Handle invalid files and file-reading errors.
-- [ ] Prevent outdated conversion results from overwriting newer results.
-- [ ] Preserve client-side processing without uploading files to a server.
-- [ ] Update affected interface translations.
-- [ ] Verify desktop and mobile compatibility.
-- [ ] Ensure the existing Base64-to-Image functionality remains unaffected.
+- [x] Trigger conversion automatically through the file input `change` event.
+- [x] Remove the redundant "Image → Base64" button.
+- [ ] Add a loading or processing state (not needed so far: a 5.5 MB file took about 2 seconds in the test).
+- [x] Display the generated Base64 output automatically.
+- [x] Automatically regenerate the output when another image is selected.
+- [x] Handle invalid files and file-reading errors.
+- [x] Prevent outdated conversion results from overwriting newer results.
+- [x] Preserve client-side processing without uploading files to a server.
+- [x] Update affected interface translations.
+- [ ] Verify desktop and mobile compatibility (checked in Chromium only).
+- [x] Ensure the existing Base64-to-Image functionality remains unaffected.
 
 ### Affected Files
 
 - `index.html`
 - `src/features/converter/`
 - `src/features/language/locales/`
-- `src/app/styles/layout.css`
+- `src/features/converter/converter.css`
 
 ### Acceptance Criteria
 

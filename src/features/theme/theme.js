@@ -1,30 +1,22 @@
-export function updateThemeControl(isDark, text) {
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeIcon = themeToggle.querySelector('.theme-icon');
-  const themeLabel = themeToggle.querySelector('.theme-label');
-  const targetTheme = isDark ? 'lightTheme' : 'darkTheme';
+const COLORS = { dark: '#07080b', light: '#f1f2f6' };
 
-  themeIcon.textContent = isDark ? '☀️' : '🌙';
-  themeLabel.textContent = text[targetTheme];
-  themeToggle.setAttribute('aria-label', text[isDark ? 'switchToLight' : 'switchToDark']);
-  document.getElementById('language-menu-button').querySelector('.language-menu__sr')?.replaceChildren(`${text.languageAria}: `);
-}
+/** Dark by default; the choice is saved. */
+export function createTheme({ t, onChange, root = document }) {
+  const button = root.querySelector('[data-theme-toggle]');
+  let theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
 
-/** Applies the saved theme and connects the button. `getText` returns the texts of the current language. */
-export function setupTheme(getText) {
-  const themeToggle = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('theme');
-  const isDarkTheme = savedTheme !== 'light';
-  document.body.classList.toggle('dark', isDarkTheme);
-  document.documentElement.dataset.theme = isDarkTheme ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]').content = isDarkTheme ? '#080d15' : '#eef5ff';
+  function render() {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content = COLORS[theme];
+    button.setAttribute('aria-label', t(theme === 'dark' ? 'switchToLight' : 'switchToDark'));
+  }
 
-  themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    const isDark = document.body.classList.contains('dark');
-    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]').content = isDark ? '#080d15' : '#eef5ff';
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    updateThemeControl(isDark, getText());
+  button.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', theme);
+    render();
+    onChange();
   });
+
+  return { render };
 }

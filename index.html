@@ -1,32 +1,38 @@
 <!DOCTYPE html>
 <html lang="ru" data-theme="dark">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="theme-color" content="#080b12" />
-		<title>Image64 — конвертер изображений Base64</title>
-		<link rel="stylesheet" href="src/app/styles/layout.css" />
-		<link rel="stylesheet" href="src/features/theme/theme.css" />
-		<script type="module" src="src/app/main.js"></script>
-	  <meta name="description" content="Преобразуйте изображения в Base64 и Data URL локально в браузере." />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="color-scheme" content="light dark" />
-  <link rel="canonical" href="https://image64.d9911.org/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Image64 — конвертер изображений Base64" />
-  <meta property="og:description" content="Преобразуйте изображения в Base64 и Data URL локально в браузере." />
-  <meta property="og:url" content="https://image64.d9911.org/" />
-  <meta property="og:image" content="https://image64.d9911.org/src/img/icon-512.png" />
-  <meta property="og:image:alt" content="Image64 logo" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Image64 — конвертер изображений Base64" />
-  <meta name="twitter:description" content="Преобразуйте изображения в Base64 и Data URL локально в браузере." />
-  <meta name="twitter:image" content="https://image64.d9911.org/src/img/icon-512.png" />
-  <link rel="icon" type="image/svg+xml" href="src/img/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="src/img/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="src/img/apple-touch-icon.png" />
-  <link rel="manifest" href="src/manifest.webmanifest" />
-  <script type="application/ld+json">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080b" />
+    <title>Image64 — конвертер изображений Base64</title>
+    <link rel="stylesheet" href="src/fonts/fonts.css" />
+    <link rel="stylesheet" href="src/app/styles/tokens.css" />
+    <link rel="stylesheet" href="src/app/styles/base.css" />
+    <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/features/light/light.css" />
+    <link rel="stylesheet" href="src/features/converter/converter.css" />
+    <script type="module" src="src/app/main.js"></script>
+    <meta name="description" content="Преобразуйте изображения в Base64 и Data URL локально в браузере." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://image64.d9911.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Image64 — конвертер изображений Base64" />
+    <meta property="og:description" content="Преобразуйте изображения в Base64 и Data URL локально в браузере." />
+    <meta property="og:url" content="https://image64.d9911.org/" />
+    <meta property="og:image" content="https://image64.d9911.org/src/img/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Картинка и её код Base64 на фоне лучей света" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Image64 — конвертер изображений Base64" />
+    <meta name="twitter:description" content="Преобразуйте изображения в Base64 и Data URL локально в браузере." />
+    <meta name="twitter:image" content="https://image64.d9911.org/src/img/social.png" />
+    <link rel="icon" type="image/svg+xml" href="src/img/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="src/img/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="src/img/apple-touch-icon.png" />
+    <link rel="manifest" href="src/manifest.webmanifest" />
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -38,81 +44,107 @@
       "browserRequirements": "Requires JavaScript. Requires HTML5.",
       "inLanguage": [
         "ru",
-        "en"
+        "en",
+        "es"
       ],
       "isAccessibleForFree": true
     }
-  </script>
-	</head>
-	<body class="dark">
-		<header class="header">
-			<div class="header-container">
-				<a class="brand" href="#main-content" aria-label="Image64">
-					<img src="src/img/icon-192.png" width="36" height="36" alt="" />
-					<h1>Image64</h1>
-				</a>
-				<nav class="controls" aria-label="Interface settings">
-					<div class="language-menu">
-					<select id="language-switcher" tabindex="-1" hidden>
-						<option value="en">English</option>
-						<option value="ru">Русский</option>
-						<option value="es">Español</option>
-					</select>
-					<button class="language-menu__trigger" id="language-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu-list">
-						<span class="language-menu__flag" aria-hidden="true">EN</span>
-						<span class="language-menu__sr">Select language: </span><span class="language-menu__label">English</span>
-						<svg class="language-menu__chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5832 6.00002L7.99657 8.58669L5.4099 6.00002C5.1499 5.74002 4.7299 5.74002 4.4699 6.00002C4.2099 6.26002 4.2099 6.68002 4.4699 6.94002L7.5299 10C7.7899 10.26 8.2099 10.26 8.4699 10L11.5299 6.94002C11.7899 6.68002 11.7899 6.26002 11.5299 6.00002C11.2699 5.74669 10.8432 5.74002 10.5832 6.00002Z" fill="currentColor" /></svg>
-					</button>
-					<div class="language-menu__panel" id="language-menu-list" role="menu" aria-labelledby="language-menu-button" hidden>
-						<button class="language-menu__option" type="button" role="menuitemradio" aria-checked="true" data-language="en" data-flag="EN"><span class="language-menu__flag" aria-hidden="true">EN</span><span>English</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
-						<button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="es" data-flag="ES"><span class="language-menu__flag" aria-hidden="true">ES</span><span>Español</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
-						<button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="ru" data-flag="RU"><span class="language-menu__flag" aria-hidden="true">RU</span><span>Русский</span><span class="language-menu__check" aria-hidden="true">✓</span></button>
-					</div>
-					</div>
-					<button id="theme-toggle" type="button" aria-label="Switch to light theme">
-						<span class="theme-icon" aria-hidden="true">☀️</span>
-						<span class="theme-label sr-only">Light</span>
-					</button>
-				</nav>
-			</div>
-		</header>
-		<main class="container" id="main-content">
-			<section class="converter-section" aria-labelledby="upload-heading">
-				<h2 id="upload-heading" data-i18n="uploadLabel">1. Загрузите изображение</h2>
-				<input type="file" id="imgInput" accept="image/*">
-				<label for="imgInput" class="custom-file-label" data-i18n="uploadImageLabel">
-					<span class="icon">📷</span>
-					<span class="upload-label-text">Загрузить изображение</span>
-					<span class="selected-file-name" id="fileName"></span>
-				</label>
-				<button class="btn" id="toBase64Btn" data-i18n="toBase64Btn">В изображение → Base64</button>
-				<textarea
-					id="base64Output"
-					placeholder="Base64 код появится здесь..."
-					data-i18n-placeholder="base64OutputPlaceholder"
-					readonly
-				></textarea>
-			</section>
-			<section class="converter-section" aria-labelledby="decode-heading">
-				<h2 id="decode-heading" data-i18n="decodeLabel">
-					2. Вставьте Base64 для декодирования
-				</h2>
-				<textarea
-					id="base64Input"
-					placeholder="Вставьте base64 код..."
-					data-i18n-placeholder="base64InputPlaceholder"
-				></textarea>
-				<button class="btn" id="toImgBtn" data-i18n="toImgBtn">Base64 → В изображение</button>
-				<div class="preview" id="imgPreview" aria-live="polite"></div>
-			</section>
-			<div class="note" data-i18n="note">
-				Данные не покидают ваш браузер. Всё работает локально и безопасно.
-			</div>
-		</main>
-		<footer class="app-footer">
-			<span><time datetime="2025">2025</time>–<time datetime="2026" data-current-year>2026</time></span>
-			<img src="src/img/favicon.svg" width="24" height="24" alt="" />
-			<a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
-		</footer>
-	</body>
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="title">Картинка в Base64 и обратно</a>
+    <canvas class="light" aria-hidden="true"></canvas>
+
+    <header class="header">
+      <div class="brand"><img src="src/img/favicon.svg" width="32" height="32" alt="" />Image64</div>
+      <div class="controls">
+        <div class="language-menu">
+          <button class="button language-menu__trigger" id="language-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu-list">
+            <span class="sr-only" data-i18n="languageAria">Язык интерфейса:</span>
+            <span class="language-menu__label">Русский</span>
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" /></svg>
+          </button>
+          <div class="language-menu__panel" id="language-menu-list" role="menu" aria-labelledby="language-menu-button" hidden>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="en">
+                <span class="language-menu__name" lang="en">English</span><span class="language-menu__check" aria-hidden="true">✓</span>
+              </button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="es">
+                <span class="language-menu__name" lang="es">Español</span><span class="language-menu__check" aria-hidden="true">✓</span>
+              </button>
+              <button class="language-menu__option" type="button" role="menuitemradio" aria-checked="false" data-language="ru">
+                <span class="language-menu__name" lang="ru">Русский</span><span class="language-menu__check" aria-hidden="true">✓</span>
+              </button>
+          </div>
+        </div>
+        <button class="button" type="button" data-theme-toggle aria-label="Включить светлую тему">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="main-content" tabindex="-1">
+      <h1 data-i18n="title">Картинка в Base64 и обратно</h1>
+      <p class="main__subtitle" data-i18n="subtitle">
+        Перетащите картинку или вставьте её код, и вторая сторона появится сразу. Всё происходит в вашем браузере.
+      </p>
+
+      <div class="converter">
+        <label class="converter__drop" data-converter="drop">
+          <input class="sr-only" type="file" accept="image/*" data-converter="file" />
+          <span class="converter__picture" data-converter="picture"></span>
+          <span class="converter__invite">
+            <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M17 8h31v31M8 17h31v31H8z" /><path d="m8 41 9-10 7 7 6-6 9 9" /><circle cx="30" cy="25" r="3" /></svg>
+            <strong data-i18n="dropTitle">Выберите картинку</strong>
+            <span data-i18n="dropHint">или перетащите её сюда, или вставьте из буфера обмена</span>
+            <span class="converter__replace" data-i18n="replace">Выбрать другую</span>
+          </span>
+        </label>
+
+        <div class="converter__code">
+          <fieldset>
+            <legend class="sr-only" data-i18n="formatLabel">Формат кода</legend>
+            <div class="converter__formats">
+              <label><input class="sr-only" type="radio" name="format" value="url" checked /><span data-i18n="formatUrl">Data URL</span></label>
+              <label><input class="sr-only" type="radio" name="format" value="base64" /><span data-i18n="formatBase64">Base64</span></label>
+              <label><input class="sr-only" type="radio" name="format" value="css" /><span data-i18n="formatCss">CSS</span></label>
+              <label><input class="sr-only" type="radio" name="format" value="html" /><span data-i18n="formatHtml">HTML</span></label>
+            </div>
+          </fieldset>
+          <textarea
+            data-converter="code"
+            aria-label="Код картинки"
+            data-i18n-label="codeLabel"
+            placeholder="Вставьте сюда код, чтобы увидеть картинку."
+            data-i18n-placeholder="codePlaceholder"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="converter__actions">
+            <button class="button button--main" type="button" data-converter="copy" data-i18n="copy" disabled>Скопировать код</button>
+            <a class="button" data-converter="save" data-i18n="save" hidden>Сохранить картинку</a>
+            <button class="button" type="button" data-converter="clear" data-i18n="clear" disabled>Очистить</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="converter__status" data-converter="status" role="status"></p>
+      <dl class="converter__facts" data-converter="facts" hidden>
+          <div><dt data-i18n="factType">Тип</dt><dd></dd></div>
+          <div><dt data-i18n="factSize">Пиксели</dt><dd></dd></div>
+          <div><dt data-i18n="factWeight">Размер файла</dt><dd></dd></div>
+          <div><dt data-i18n="factCode">Символов кода</dt><dd></dd></div>
+      </dl>
+    </main>
+
+    <footer class="footer">
+      <span><time datetime="2025">2025</time>–<time datetime="2026" data-current-year>2026</time></span>
+      <div class="design-prompt">
+        <div class="design-spot" data-design-spot aria-hidden="true"><img src="src/img/favicon.svg" width="24" height="24" alt="" draggable="false" /></div>
+        <p class="design-prompt__status" data-design-status role="status"></p>
+      </div>
+      <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
+    </footer>
+  </body>
 </html>

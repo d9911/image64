@@ -1,0 +1,46 @@
+/* The interface has no colour of its own: all colour comes from the light behind it. */
+:root {
+  --bg: #07080b;
+  --glass: rgb(10 12 17 / 0.66);
+  --solid: rgb(20 23 30 / 0.94);
+  --raised: #1b1f28;
+  --line: rgb(255 255 255 / 0.17);
+  --control-line: #757c8a;
+  --ink: #f3f4f8;
+  --muted: #aeb4c1;
+  --main: #ffffff;
+  --main-ink: #0a0b0e;
+  --error: #ffb1a6;
+  --focus: #ffffff;
+
+  --font: 'Onest', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --page: 1240px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f1f2f6;
+  --glass: rgb(255 255 255 / 0.6);
+  --solid: rgb(255 255 255 / 0.94);
+  --raised: #ffffff;
+  --line: rgb(16 20 32 / 0.18);
+  --control-line: #757c8b;
+  --ink: #11141c;
+  --muted: #4b5262;
+  --main: #11141c;
+  --main-ink: #ffffff;
+  --error: #a3211a;
+  --focus: #11141c;
+  color-scheme: light;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme] {
+    --glass: var(--raised);
+    --solid: var(--raised);
+    --line: var(--control-line);
+    --muted: var(--ink);
+  }
+}

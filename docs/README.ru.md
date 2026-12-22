@@ -6,21 +6,30 @@
 
 ![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
-![Files FileReader API](https://img.shields.io/badge/Files-FileReader%20API-555555)
+![Light WebGL](https://img.shields.io/badge/Light-WebGL-990000?logo=webgl&logoColor=white)
+![Dependencies none](https://img.shields.io/badge/dependencies-none-2E7D32)
 [![Check](https://github.com/d9911/image64/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/image64/actions/workflows/check.yml)
 
-Превращает изображения в Base64 и обратно. Файлы остаются в вашем браузере.
+Превращает картинки в Base64 и обратно. Файлы остаются в вашем браузере, а свет на фоне берёт цвета вашей картинки.
 
 **Сайт:** [image64.d9911.org](https://image64.d9911.org/)
 
-![Иконка становится текстом Base64, а затем снова изображением](demo.gif)
+![Картинка становится кодом, а свет меняет цвета](demo.gif)
 
 ## Возможности
 
-- Читает выбранное изображение и выдаёт его Base64 Data URL.
-- Показывает изображение из Data URL или из чистого Base64.
-- Сообщает, если изображение не выбрано или код неверный.
-- Есть светлая и тёмная темы и переводы на английский, испанский и русский.
+- Выберите, перетащите или вставьте картинку — код появится сразу. Вставьте код — появится картинка.
+- Выдаёт код как Data URL, чистый Base64, CSS или HTML-тег и понимает все четыре вида при вставке.
+- Узнаёт тип чистого Base64: PNG, JPEG, GIF, WebP, SVG, BMP, ICO.
+- Показывает тип, размер в пикселях, вес файла и длину кода; копирует код и сохраняет картинку.
+- Окрашивает лучи света самыми сильными оттенками картинки. При уменьшении движения свет неподвижен.
+- Есть тёмная и светлая темы и переводы на английский, испанский и русский; выбор запоминается.
+
+## Скриншоты
+
+| Тёмная тема | Светлая тема | Телефон |
+| --- | --- | --- |
+| ![Тёмная тема](screenshot.png) | ![Светлая тема](light.png) | <img src="phone.png" alt="Телефон" width="200"> |
 
 ## Локальный запуск
 
@@ -37,23 +46,23 @@ npm test        # тесты правил
 ## Структура
 
 ```text
-wrangler.jsonc   настройки публикации в Cloudflare
-index.html       разметка и метаданные
-src/             код приложения
-  app/           точка входа, которая соединяет функции, и общие стили
-  features/
-    converter/   преобразование: domain → ui
-    language/    меню языков и переводы
-    theme/       светлая и тёмная темы
-  shared/        текущий год
-  img/           иконки
+index.html                   разметка и метаданные
+src/app/                     точка входа, которая соединяет функции, и общие стили
+src/features/converter/      картинка ↔ код; правила лежат в image-code.js
+src/features/light/          лучи на WebGL, цвета картинки — в palette.js
+src/features/language/       меню и переводы
+src/features/theme/          тёмная и светлая темы
+src/features/design-prompt/  описание дизайна
+src/shared/                  текущий год
+src/fonts/                   шрифты (SIL OFL 1.1)
+src/img/                     иконки и картинка для соцсетей
 ```
 
-В `domain` лежат правила без API браузера, они покрыты тестами. Функции не импортируют друг друга, их соединяет `src/app/main.js`. Страница загружает модули напрямую, без сборки.
+Функции не импортируют друг друга, их соединяет `src/app/main.js`. Страница загружает модули напрямую, без сборки и библиотек.
 
 ## Технологии
 
-HTML, CSS, JavaScript, FileReader API и Web Storage API.
+HTML, CSS, JavaScript, WebGL, FileReader API, Clipboard API и Web Storage API.
 
 ## Автор
 

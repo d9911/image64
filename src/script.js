@@ -253,3 +253,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   };
 });
+
+// Keeps the last year of the project in the footer up to date.
+document.querySelectorAll('[data-current-year]').forEach(element => {
+  element.dateTime = element.textContent = String(new Date().getFullYear());
+});

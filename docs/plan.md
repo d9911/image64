@@ -49,8 +49,9 @@ The conversion process should require no additional manual interaction.
 ### Affected Files
 
 - `index.html`
-- `src/script.js`
-- `src/styles.css`
+- `src/features/converter/`
+- `src/features/language/locales/`
+- `src/app/styles/layout.css`
 
 ### Acceptance Criteria
 

@@ -1,47 +1,55 @@
 # Image64
 
-<img src="src/favicon.svg" alt="Image64 icon" width="96">
+<img src="src/img/favicon.svg" alt="Image64" width="96">
 
-[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+[English](README.md) · [Русский](docs/README.ru.md) · [Español](docs/README.es.md)
 
 ![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![UI HTML & CSS](https://img.shields.io/badge/UI-HTML%20%26%20CSS-E34F26?logo=html5&logoColor=white)
 ![Files FileReader API](https://img.shields.io/badge/Files-FileReader%20API-555555)
 [![Check](https://github.com/d9911/image64/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/image64/actions/workflows/check.yml)
 
-A browser utility for converting image files to Base64 Data URLs and displaying images decoded from Base64 input.
+Turns images into Base64 and Base64 back into images. The files stay in your browser.
 
 **Live:** [image64.d9911.org](https://image64.d9911.org/)
 
-![Image64 interface](docs/screenshot.png)
+![An icon becomes Base64 text and then an image again](docs/demo.gif)
 
 ## Features
 
-- Reads a selected image with `FileReader` and outputs its Base64 Data URL.
-- Decodes either an image Data URL or Base64 input into an image preview.
-- Reports missing or invalid inputs in the interface.
-- Provides light and dark themes and English, Spanish, and Russian interface translations.
+- Reads a chosen image and gives its Base64 Data URL.
+- Shows an image from a Data URL or from bare Base64.
+- Reports a missing image or invalid code in the interface.
+- Provides light and dark themes and English, Spanish, and Russian translations.
 
 ## Run locally
 
-This is a static site. From the repository root, serve the files with any static HTTP server, for example:
+This is a static site made of ES modules, so it needs an HTTP server; opening the file directly does not work. With Node.js 22 or later:
 
 ```bash
-python3 -m http.server 8000
+npm run dev     # Wrangler with the production headers
+npm run check   # syntax and local file references
+npm test        # domain tests
 ```
 
-Then open [http://localhost:8000](http://localhost:8000).
+Without Node.js, run `python3 -m http.server 8000` and open [http://localhost:8000](http://localhost:8000).
 
 ## Structure
 
 ```text
-index.html              application markup
-src/styles.css          interface styles
-src/theme.css           theme styles
-src/script.js           conversion, preview, theme, and language logic
-src/icons/              application icons
-src/manifest.webmanifest web app manifest
+wrangler.jsonc   Cloudflare deployment settings
+index.html       markup and metadata
+src/             application code
+  app/           entry point that connects the features, global styles
+  features/
+    converter/   conversion: domain → ui
+    language/    language menu and translations
+    theme/       light and dark themes
+  shared/        current year
+  img/           icons
 ```
+
+`domain` holds rules without browser APIs and is covered by tests. Features do not import each other; `src/app/main.js` connects them. The page loads these modules directly, without a build step.
 
 ## Technologies
 

@@ -16,4 +16,6 @@ jobs:
         with:
           node-version: 22
       - name: JavaScript syntax and local file references
-        run: node .github/scripts/check-site.mjs
+        run: npm run check
+      - name: Domain tests
+        run: npm test

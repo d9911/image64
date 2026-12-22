@@ -1,9 +1,10 @@
-# Publish only the static application files required at runtime.
+# Publish only the files the page needs at runtime.
 *
 .*
 !index.html
 !robots.txt
 !sitemap.xml
-!_headers
 !src/
 !src/**
+*.test.js
+.DS_Store

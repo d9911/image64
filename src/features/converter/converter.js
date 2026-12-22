@@ -1,10 +1,11 @@
-import { describe, FORMATS, toDataUrl } from './image-code.js';
+import { describe, FORMATS, toBytes, toDataUrl } from './image-code.js';
 
 const TYPING_PAUSE_MS = 350;
 const RESULT_VISIBLE_MS = 2000;
+const FILE_READY_MS = 60000; // the browser has surely read the file by then
 
 /** One picture, two sides: the file on the left, its code on the right. Either side updates the other. */
-export function createConverter({ t, getLanguage, onImage, root = document }) {
+export function createConverter({ t, getLanguage, onImage, onChange, root = document }) {
   const find = (name) => root.querySelector(`[data-converter="${name}"]`);
   const drop = find('drop');
   const file = find('file');
@@ -33,8 +34,9 @@ export function createConverter({ t, getLanguage, onImage, root = document }) {
     clear.disabled = !hasImage && !code.value && !messageKey;
     save.toggleAttribute('hidden', !hasImage);
     facts.hidden = !hasImage;
+    onChange();
     if (!hasImage) return;
-    const { type, extension, bytes } = describe(dataUrl);
+    const { type, bytes } = describe(dataUrl);
     const number = new Intl.NumberFormat(getLanguage(), { maximumFractionDigits: 1 });
     const values = [
       type,
@@ -45,8 +47,6 @@ export function createConverter({ t, getLanguage, onImage, root = document }) {
     facts.querySelectorAll('dd').forEach((element, i) => {
       element.textContent = values[i];
     });
-    save.href = dataUrl;
-    save.download = `image.${extension}`;
   }
 
   function fail(key) {
@@ -130,6 +130,18 @@ export function createConverter({ t, getLanguage, onImage, root = document }) {
     copyTimer = setTimeout(() => {
       copy.textContent = t('copy');
     }, RESULT_VISIBLE_MS);
+  });
+
+  // A real file instead of a link to the code: browsers limit or cut long and unescaped Data URLs.
+  save.addEventListener('click', () => {
+    const { type, extension } = describe(dataUrl);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([toBytes(dataUrl)], { type }));
+    link.download = `image.${extension}`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), FILE_READY_MS);
   });
 
   clear.addEventListener('click', () => {

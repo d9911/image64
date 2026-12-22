@@ -68,6 +68,7 @@ Do not add an accent colour. The main button is white in the dark theme and blac
 
 - Buttons and choices are 44px high and fully round with a 1px outline; one button is filled.
 - The outer corners of the frame are 26px, fields 14px, pictures 6px.
+- Scrollbars are rays of the same light: a 1px rail, lit from the top to the thumb; a thumb of 4px with leaning ends and the three colours of the light, 7px on hover and while scrolling, 9px when grabbed. In the light theme the colours are mixed with 28% of `--ink`. The area to catch is 18px wide.
 - A new picture is wiped in along the diagonal in 0.5s. Nothing else in the interface moves by itself.
 
 ## Accessibility

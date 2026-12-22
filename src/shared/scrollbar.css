@@ -1,0 +1,133 @@
+/* The colours are set from the picture in src/app/main.js; registered, so that they can flow into each other. */
+@property --ray-1 {
+  inherits: true;
+  initial-value: rgb(64 128 255);
+  syntax: '<color>';
+}
+
+@property --ray-2 {
+  inherits: true;
+  initial-value: rgb(240 242 255);
+  syntax: '<color>';
+}
+
+@property --ray-3 {
+  inherits: true;
+  initial-value: rgb(255 153 46);
+  syntax: '<color>';
+}
+
+:root {
+  --ray-shade: 0%;
+  transition:
+    --ray-1 1.4s,
+    --ray-2 1.4s,
+    --ray-3 1.4s;
+}
+
+/* On a light page the same colours need more depth to stay visible. */
+:root[data-theme='light'] {
+  --ray-shade: 28%;
+}
+
+/* Only the ray is visible, whatever the styles of the scrolling block say. */
+.has-ray {
+  scrollbar-width: none !important;
+}
+
+.has-ray::-webkit-scrollbar {
+  display: none !important;
+}
+
+.ray {
+  --from: color-mix(in srgb, var(--ray-1), var(--ink) var(--ray-shade));
+  --middle: color-mix(in srgb, var(--ray-2), var(--ink) var(--ray-shade));
+  --to: color-mix(in srgb, var(--ray-3), var(--ink) var(--ray-shade));
+  position: absolute;
+  inset: 10px 2px 10px auto;
+  width: 18px;
+  cursor: grab;
+  touch-action: none;
+}
+
+:root[data-theme='light'] .ray {
+  --middle: color-mix(in oklab, var(--from), var(--to));
+}
+
+.ray--page {
+  position: fixed;
+  inset: 6px 0 6px auto;
+  z-index: 2;
+}
+
+/* The way already passed stays lit. */
+.ray::before,
+.ray::after {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  width: 1px;
+  content: '';
+}
+
+.ray::before {
+  bottom: 0;
+  background: var(--line);
+}
+
+.ray::after {
+  height: calc(var(--ray-place, 0px) + 6px);
+  background: linear-gradient(transparent, var(--from));
+}
+
+/* The thumb is a ray cut by the slats: leaning ends, three colours, a soft glow. */
+.ray__thumb {
+  position: absolute;
+  top: 0;
+  right: 5px;
+  width: 7px;
+  height: var(--ray-size, 44px);
+  filter: drop-shadow(0 0 3px var(--from));
+  translate: 0 var(--ray-place, 0);
+}
+
+.ray__thumb::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--from), var(--middle) 50%, var(--to));
+  clip-path: polygon(0 7px, 100% 0, 100% calc(100% - 7px), 0 100%);
+  content: '';
+  scale: 0.6 1;
+  transition: scale 0.18s ease-out;
+}
+
+.ray:hover .ray__thumb::before,
+.ray.is-active .ray__thumb::before {
+  scale: 1 1;
+}
+
+.ray.is-grabbed {
+  cursor: grabbing;
+}
+
+.ray.is-grabbed .ray__thumb::before {
+  scale: 1.35 1;
+}
+
+.ray.is-grabbed .ray__thumb,
+.ray.is-active .ray__thumb {
+  filter: drop-shadow(0 0 7px var(--from));
+}
+
+@media (forced-colors: active) {
+  .ray__thumb::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .ray {
+    display: none;
+  }
+}

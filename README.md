@@ -19,10 +19,10 @@ Turns pictures into Base64 and Base64 back into pictures. Files stay in your bro
 ## Features
 
 - Choose, drop, or paste a picture: the code appears at once. Paste code: the picture appears.
-- Gives the code as a Data URL, bare Base64, CSS, or an HTML tag; understands all four when pasted.
+- Gives the code as a Data URL, bare Base64, CSS, or an HTML tag; understands all four when pasted, and SVG written as text.
 - Recognizes the type of bare Base64: PNG, JPEG, GIF, WebP, SVG, BMP, ICO.
 - Shows type, pixels, file size, and length of the code; copies the code and saves the picture.
-- Colours the rays of light with the strongest hues of the picture. With reduced motion the light stands still.
+- Colours the rays of light and the scrollbars with the strongest hues of the picture. With reduced motion the light stands still.
 - Provides dark and light themes and English, Spanish, and Russian translations; both choices are saved.
 
 ## Screenshots
@@ -53,7 +53,7 @@ src/features/light/          WebGL rays, colours of the picture in palette.js
 src/features/language/       menu and translations
 src/features/theme/          dark and light themes
 src/features/design-prompt/  description of the design
-src/shared/                  current year
+src/shared/                  current year, scrollbar
 src/fonts/                   fonts (SIL OFL 1.1)
 src/img/                     icons and social card
 ```

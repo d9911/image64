@@ -17,3 +17,6 @@ Icon?
 ._*
 .vscode/
 .idea/
+
+# Local Wrangler cache
+.wrangler/

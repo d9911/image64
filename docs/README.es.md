@@ -19,10 +19,10 @@ Convierte imágenes en Base64 y Base64 en imágenes. Los archivos se quedan en t
 ## Funciones
 
 - Elige, suelta o pega una imagen: el código aparece al instante. Pega código: aparece la imagen.
-- Entrega el código como Data URL, Base64 puro, CSS o etiqueta HTML, y entiende los cuatro al pegarlos.
+- Entrega el código como Data URL, Base64 puro, CSS o etiqueta HTML, y entiende los cuatro al pegarlos, además de SVG escrito como texto.
 - Reconoce el tipo del Base64 puro: PNG, JPEG, GIF, WebP, SVG, BMP, ICO.
 - Muestra tipo, píxeles, tamaño del archivo y longitud del código; copia el código y guarda la imagen.
-- Tiñe los rayos de luz con los tonos más fuertes de la imagen. Con movimiento reducido la luz queda quieta.
+- Tiñe los rayos de luz y las barras de desplazamiento con los tonos más fuertes de la imagen. Con movimiento reducido la luz queda quieta.
 - Ofrece temas oscuro y claro y traducciones al inglés, español y ruso; ambas elecciones se guardan.
 
 ## Capturas
@@ -53,7 +53,7 @@ src/features/light/          rayos con WebGL, colores de la imagen en palette.js
 src/features/language/       menú y traducciones
 src/features/theme/          temas oscuro y claro
 src/features/design-prompt/  descripción del diseño
-src/shared/                  año actual
+src/shared/                  año actual, barra de desplazamiento
 src/fonts/                   fuentes (SIL OFL 1.1)
 src/img/                     iconos e imagen para redes
 ```

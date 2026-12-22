@@ -140,11 +140,16 @@
   outline-offset: 2px;
 }
 
-.converter__code textarea {
+.converter__field {
+  position: relative;
+  display: flex;
   flex: 1;
-  width: 100%;
   min-height: 11rem;
-  padding: 0.9rem 1rem;
+}
+
+.converter__code textarea {
+  width: 100%;
+  padding: 0.9rem 1.6rem 0.9rem 1rem;
   border: 1px solid var(--control-line);
   border-radius: 14px;
   background: transparent;
@@ -153,8 +158,8 @@
   font-variant-ligatures: none;
   line-height: 1.6;
   resize: none;
-  scrollbar-color: var(--control-line) transparent;
-  scrollbar-width: thin;
+  overflow: hidden auto;
+  overflow-wrap: anywhere;
   word-break: break-all;
 }
 

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="src/app/styles/tokens.css" />
     <link rel="stylesheet" href="src/app/styles/base.css" />
     <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/shared/scrollbar.css" />
     <link rel="stylesheet" href="src/features/light/light.css" />
     <link rel="stylesheet" href="src/features/converter/converter.css" />
     <script type="module" src="src/app/main.js"></script>
@@ -111,19 +112,21 @@
               <label><input class="sr-only" type="radio" name="format" value="html" /><span data-i18n="formatHtml">HTML</span></label>
             </div>
           </fieldset>
-          <textarea
-            data-converter="code"
-            aria-label="Код картинки"
-            data-i18n-label="codeLabel"
-            placeholder="Вставьте сюда код, чтобы увидеть картинку."
-            data-i18n-placeholder="codePlaceholder"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-          ></textarea>
+          <div class="converter__field">
+            <textarea
+              data-converter="code"
+              aria-label="Код картинки"
+              data-i18n-label="codeLabel"
+              placeholder="Вставьте сюда код, чтобы увидеть картинку."
+              data-i18n-placeholder="codePlaceholder"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            ></textarea>
+          </div>
           <div class="converter__actions">
             <button class="button button--main" type="button" data-converter="copy" data-i18n="copy" disabled>Скопировать код</button>
-            <a class="button" data-converter="save" data-i18n="save" hidden>Сохранить картинку</a>
+            <button class="button" type="button" data-converter="save" data-i18n="save" hidden>Сохранить картинку</button>
             <button class="button" type="button" data-converter="clear" data-i18n="clear" disabled>Очистить</button>
           </div>
         </div>
@@ -141,7 +144,7 @@
     <footer class="footer">
       <span><time datetime="2025">2025</time>–<time datetime="2026" data-current-year>2026</time></span>
       <div class="design-prompt">
-        <div class="design-spot" data-design-spot aria-hidden="true"><img src="src/img/favicon.svg" width="24" height="24" alt="" draggable="false" /></div>
+        <div class="design-spot" data-design-spot aria-hidden="true"><img src="src/img/favicon.svg" width="12" height="12" alt="" draggable="false" /></div>
         <p class="design-prompt__status" data-design-status role="status"></p>
       </div>
       <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>

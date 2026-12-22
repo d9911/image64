@@ -11,7 +11,7 @@ const STILL_TIME = 14; // the frame shown when motion is reduced
 export function createLight(canvas) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
-  if (!gl) return { recolor() {}, render() {} };
+  if (!gl) return { recolor: () => SPECTRUM, render() {} };
 
   let uniforms;
   let from = SPECTRUM;
@@ -108,7 +108,7 @@ export function createLight(canvas) {
   });
 
   return {
-    /** The light takes the colours of the picture and sends one wave. */
+    /** The light takes the colours of the picture and sends one wave. Returns the three colours. */
     recolor(image) {
       const now = performance.now();
       from = currentColors(now);
@@ -120,6 +120,7 @@ export function createLight(canvas) {
       changedAt = now;
       pulseAt = now;
       if (reduced.matches) draw(now);
+      return to;
     },
     render() {
       draw(performance.now());
